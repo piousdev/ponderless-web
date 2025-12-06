@@ -1,0 +1,11 @@
+---
+/**
+ * Settings index page - redirects to profile
+ */
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Redirect to profile settings
+return Astro.redirect("/settings/profile");
+---

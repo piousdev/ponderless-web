@@ -1,0 +1,28 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"style": "new-york",
+	"rsc": false,
+	"tsx": true,
+	"tailwind": {
+		"config": "tailwind.config.mjs",
+		"css": "src/styles/global.css",
+		"baseColor": "zinc",
+		"cssVariables": true,
+		"prefix": ""
+	},
+	"iconLibrary": "lucide",
+	"aliases": {
+		"components": "@/components",
+		"utils": "@/lib/utils",
+		"ui": "@/components/ui",
+		"lib": "@/lib",
+		"hooks": "@/hooks"
+	},
+	"registries": {
+		"@8bitcn": "https://www.8bitcn.com/r/{name}.json",
+		"@aceternity": "https://ui.aceternity.com/registry/{name}.json",
+		"@shadcn": "https://ui.shadcn.com/registry/{name}.json",
+		"@kibo-ui": "https://www.kibo-ui.com/r/{name}.json",
+		"@react-bits": "https://reactbits.dev/r/{name}.json"
+	}
+}

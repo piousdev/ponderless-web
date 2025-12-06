@@ -1,0 +1,21 @@
+---
+import { PlansContent } from "@/components/features/admin";
+import AppLayout from "@/layouts/app-layout.astro";
+
+export const prerender = false;
+
+const { user } = Astro.locals;
+
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Super admin only
+if (user.role !== "super_admin") {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<AppLayout title="Plans - Admin" description="Manage subscription plans">
+	<PlansContent client:load user={user} />
+</AppLayout>

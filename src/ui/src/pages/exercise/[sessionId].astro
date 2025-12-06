@@ -1,0 +1,42 @@
+---
+import { ExercisePageContent } from "@/components/features/exercise";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - dynamic route with session data
+export const prerender = false;
+
+// Get session ID from route params
+const { sessionId } = Astro.params;
+
+// Get user from middleware
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	// Preserve return URL for post-login redirect
+	const returnUrl = encodeURIComponent(Astro.url.pathname);
+	return Astro.redirect(`/login?returnUrl=${returnUrl}`);
+}
+
+// Redirect to onboarding if not completed
+if (!user.profile?.onboardingCompletedAt) {
+	return Astro.redirect("/onboarding");
+}
+
+// Validate session ID
+if (!sessionId) {
+	return Astro.redirect("/practice");
+}
+
+// Get entry point from query params (optional)
+const entryPoint = Astro.url.searchParams.get("entryPoint") ?? undefined;
+---
+
+<AppLayout title="Exercise" description="From thought to action">
+	<ExercisePageContent
+		client:load
+		user={user!}
+		sessionId={sessionId}
+		entryPoint={entryPoint}
+	/>
+</AppLayout>

@@ -1,0 +1,27 @@
+---
+import { ExerciseDetailContent } from "@/components/features/admin/exercises";
+import AppLayout from "@/layouts/app-layout.astro";
+
+export const prerender = false;
+
+const { user } = Astro.locals;
+
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+const adminRoles = ["super_admin", "admin", "moderator"];
+if (!adminRoles.includes(user.role)) {
+	return Astro.redirect("/dashboard");
+}
+
+const { id } = Astro.params;
+
+if (!id) {
+	return Astro.redirect("/admin/exercises");
+}
+---
+
+<AppLayout title="Exercise Details - Admin" description="View and manage exercise details">
+	<ExerciseDetailContent client:load exerciseId={id} />
+</AppLayout>

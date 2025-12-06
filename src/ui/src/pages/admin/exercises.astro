@@ -1,0 +1,25 @@
+---
+import { ExercisesContent } from "@/components/features/admin";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - requires auth
+export const prerender = false;
+
+// Get user from middleware
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Admin-only page
+const adminRoles = ["super_admin", "admin", "moderator"];
+if (!adminRoles.includes(user.role)) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<AppLayout title="Exercises - Admin" description="Manage and preview exercises">
+	<ExercisesContent client:load user={user} />
+</AppLayout>

@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+
+export interface Props {
+	readonly title?: string;
+	readonly description?: string;
+}
+
+const { title = "Ponderless", description = "From thought to action, in minutes" } = Astro.props;
+
+const appName = import.meta.env.PUBLIC_APP_NAME || "Ponderless";
+const fullTitle = title === appName ? title : `${title} | ${appName}`;
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+	<head>
+		<!-- Theme initialization script - runs before page render to prevent flash -->
+		<script is:inline>
+			(function() {
+				const theme = localStorage.getItem('theme') || 'system';
+				const root = document.documentElement;
+
+				if (theme === 'system') {
+					const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+					root.classList.add(systemTheme);
+				} else {
+					root.classList.add(theme);
+				}
+			})();
+		</script>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- SEO -->
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+
+		<!-- Favicon -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Fonts -->
+		<link 
+			rel="preload" 
+			href="/fonts/IBM_Plex_Sans/IBMPlexSans-VariableFont_wdth,wght.ttf" 
+			as="font" 
+			type="font/ttf" 
+			crossorigin
+		/>
+		<link 
+			rel="preload" 
+			href="/fonts/IBM_Plex_Sans/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf" 
+			as="font" 
+			type="font/ttf" 
+			crossorigin
+		/>
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+
+		<!-- Theme -->
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+
+		<!-- Slot for additional head content -->
+		<slot name="head" />
+	</head>
+	<body class="min-h-svh bg-background text-foreground antialiased">
+		<slot />
+	</body>
+</html>

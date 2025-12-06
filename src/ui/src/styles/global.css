@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: local('IBM Plex Sans'), local('IBMPlexSans-Regular'), url('/fonts/IBM_Plex_Sans/IBMPlexSans-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: local('IBM Plex Sans Italic'), local('IBMPlexSans-Italic'), url('/fonts/IBM_Plex_Sans/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.9798 0.0045 78.2983);
+  --foreground: oklch(0.2685 0.0063 34.2976);
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0.2685 0.0063 34.2976);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.2685 0.0063 34.2976);
+  --primary: oklch(0.5298 0.0335 44.7779);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.5037 0.0572 168.0066);
+  --secondary-foreground: oklch(0.9843 0.0011 197.1389);
+  --muted: oklch(0.9257 0.0074 312.2986);
+  --muted-foreground: oklch(0.2190 0.0106 311.9992);
+  --accent: oklch(0.9542 0.0102 48.6210);
+  --accent-foreground: oklch(0.1938 0.0303 44.2656);
+  --destructive: oklch(0.5649 0.1651 29.8099);
+  --destructive-foreground: oklch(0.9852 0.0043 17.2301);
+  --success: oklch(0.5500 0.1400 145.0000);
+  --success-foreground: oklch(0.9800 0.0200 145.0000);
+  --warning: oklch(0.7500 0.1400 75.0000);
+  --warning-foreground: oklch(0.2500 0.0500 75.0000);
+  --info: oklch(0.5800 0.1200 240.0000);
+  --info-foreground: oklch(0.9700 0.0200 240.0000);
+  --border: oklch(0.9232 0.0026 48.7171);
+  --input: oklch(0.9232 0.0026 48.7171);
+  --ring: #7d665c;
+  --chart-1: oklch(0.6726 0.0177 64.5492);
+  --chart-2: oklch(0.8774 0.0419 67.2346);
+  --chart-3: oklch(0.6815 0.0202 171.2000);
+  --chart-4: oklch(0.8091 0.0213 311.0444);
+  --chart-5: oklch(0.8489 0.0402 37.5231);
+  --sidebar: oklch(0.9798 0.0045 78.2983);
+  --sidebar-foreground: oklch(0.2685 0.0063 34.2976);
+  --sidebar-primary: oklch(0.5298 0.0335 44.7779);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.9542 0.0102 48.6210);
+  --sidebar-accent-foreground: oklch(0.4444 0.0096 73.6390);
+  --sidebar-border: oklch(0.9232 0.0026 48.7171);
+  --sidebar-ring: oklch(0.5298 0.0335 44.7779);
+  --font-sans: IBM Plex Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 1.575rem;
+  --shadow-x: 0px;
+  --shadow-y: 6px;
+  --shadow-blur: 50px;
+  --shadow-spread: -2px;
+  --shadow-opacity: 0.14;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 6px 50px -2px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 6px 50px -2px hsl(0 0% 0% / 0.07);
+  --shadow-sm: 0px 6px 50px -2px hsl(0 0% 0% / 0.14), 0px 1px 2px -3px hsl(0 0% 0% / 0.14);
+  --shadow: 0px 6px 50px -2px hsl(0 0% 0% / 0.14), 0px 1px 2px -3px hsl(0 0% 0% / 0.14);
+  --shadow-md: 0px 6px 50px -2px hsl(0 0% 0% / 0.14), 0px 2px 4px -3px hsl(0 0% 0% / 0.14);
+  --shadow-lg: 0px 6px 50px -2px hsl(0 0% 0% / 0.14), 0px 4px 6px -3px hsl(0 0% 0% / 0.14);
+  --shadow-xl: 0px 6px 50px -2px hsl(0 0% 0% / 0.14), 0px 8px 10px -3px hsl(0 0% 0% / 0.14);
+  --shadow-2xl: 0px 6px 50px -2px hsl(0 0% 0% / 0.35);
+  --tracking-normal: 0.015em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: oklch(0.2161 0.0061 56.0434);
+  --foreground: oklch(0.9699 0.0013 106.4238);
+  --card: oklch(0.2685 0.0063 34.2976);
+  --card-foreground: oklch(0.9699 0.0013 106.4238);
+  --popover: oklch(0.2621 0.0086 75.2202);
+  --popover-foreground: oklch(0.9699 0.0013 106.4238);
+  --primary: oklch(0.4450 0.0399 75.2790);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.4446 0.0632 166.5005);
+  --secondary-foreground: oklch(0.8687 0.0043 56.3660);
+  --muted: oklch(0.2621 0.0086 75.2202);
+  --muted-foreground: oklch(0.7800 0.0337 76.3738);
+  --accent: oklch(0.4594 0.0485 68.4785);
+  --accent-foreground: oklch(0.9756 0.0085 67.7254);
+  --destructive: oklch(0.5649 0.1651 29.8099);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --success: oklch(0.6000 0.1500 145.0000);
+  --success-foreground: oklch(0.1500 0.0400 145.0000);
+  --warning: oklch(0.7800 0.1500 75.0000);
+  --warning-foreground: oklch(0.2000 0.0400 75.0000);
+  --info: oklch(0.6500 0.1300 240.0000);
+  --info-foreground: oklch(0.1500 0.0400 240.0000);
+  --border: oklch(0.3741 0.0087 67.5582);
+  --input: oklch(0.3741 0.0087 67.5582);
+  --ring: oklch(0.4450 0.0399 75.2790);
+  --chart-1: oklch(0.6549 0.0140 63.8144);
+  --chart-2: oklch(0.8111 0.0392 67.2269);
+  --chart-3: oklch(0.7148 0.0190 169.8452);
+  --chart-4: oklch(0.8296 0.0182 311.5477);
+  --chart-5: oklch(0.8489 0.0402 37.5231);
+  --sidebar: oklch(0.2685 0.0063 34.2976);
+  --sidebar-foreground: oklch(0.9699 0.0013 106.4238);
+  --sidebar-primary: oklch(0.4450 0.0399 75.2790);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.4594 0.0485 68.4785);
+  --sidebar-accent-foreground: oklch(0.9798 0.0045 78.2983);
+  --sidebar-border: oklch(0.3741 0.0087 67.5582);
+  --sidebar-ring: oklch(0.4450 0.0399 75.2790);
+  --font-sans: IBM Plex Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 1.575rem;
+  --shadow-x: 0px;
+  --shadow-y: 10px;
+  --shadow-blur: 50px;
+  --shadow-spread: -4px;
+  --shadow-opacity: 0.14;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 10px 50px -4px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 10px 50px -4px hsl(0 0% 0% / 0.07);
+  --shadow-sm: 0px 10px 50px -4px hsl(0 0% 0% / 0.14), 0px 1px 2px -5px hsl(0 0% 0% / 0.14);
+  --shadow: 0px 10px 50px -4px hsl(0 0% 0% / 0.14), 0px 1px 2px -5px hsl(0 0% 0% / 0.14);
+  --shadow-md: 0px 10px 50px -4px hsl(0 0% 0% / 0.14), 0px 2px 4px -5px hsl(0 0% 0% / 0.14);
+  --shadow-lg: 0px 10px 50px -4px hsl(0 0% 0% / 0.14), 0px 4px 6px -5px hsl(0 0% 0% / 0.14);
+  --shadow-xl: 0px 10px 50px -4px hsl(0 0% 0% / 0.14), 0px 8px 10px -5px hsl(0 0% 0% / 0.14);
+  --shadow-2xl: 0px 10px 50px -4px hsl(0 0% 0% / 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Mobile text size adjustments - slightly larger for better readability */
+@media (max-width: 767px) {
+  html {
+    font-size: 17px; /* Base 16px + 1px for mobile */
+  }
+
+  /* Scale up specific text utilities for mobile */
+  .text-xs {
+    font-size: 0.8125rem; /* 13px instead of 12px */
+  }
+  .text-sm {
+    font-size: 0.9375rem; /* 15px instead of 14px */
+  }
+  .text-base {
+    font-size: 1.0625rem; /* 17px instead of 16px */
+  }
+  .text-lg {
+    font-size: 1.1875rem; /* 19px instead of 18px */
+  }
+  .text-xl {
+    font-size: 1.3125rem; /* 21px instead of 20px */
+  }
+  .text-2xl {
+    font-size: 1.5625rem; /* 25px instead of 24px */
+  }
+}
+
+/* Ensure astro-island wrapper doesn't break layouts - outside @layer for higher specificity */
+astro-island {
+  display: contents !important;
+}
+
+/* Indeterminate progress bar animation - continuous left-to-right like Firefox/YouTube */
+@keyframes indeterminate-progress {
+  0% {
+    transform: translateX(-100%);
+    width: 30%;
+  }
+  50% {
+    width: 50%;
+  }
+  100% {
+    transform: translateX(400%);
+    width: 30%;
+  }
+}
+
+.animate-indeterminate-progress {
+  animation: indeterminate-progress 1.2s ease-in-out infinite;
+}

@@ -1,0 +1,30 @@
+---
+import { OnboardingPageContent } from "@/components/features/onboarding";
+import BaseLayout from "@/layouts/base-layout.astro";
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Get user from middleware
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Check for admin preview mode
+const url = new URL(Astro.request.url);
+const isPreviewMode = url.searchParams.get("preview") === "true";
+const isAdmin = user.role === "admin";
+const canPreview = isAdmin && isPreviewMode;
+
+// If onboarding is already complete, redirect to dashboard (unless admin preview)
+if (user.profile?.onboardingCompletedAt && !canPreview) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<BaseLayout title="Get Started" description="Set up your personalized experience">
+	<OnboardingPageContent client:load user={user} previewMode={canPreview} />
+</BaseLayout>

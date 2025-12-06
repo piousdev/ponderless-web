@@ -1,0 +1,44 @@
+---
+import { ProfileForm, SettingsLayout } from "@/components/features/settings";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Get user from middleware (already validated in app-layout)
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+const _pathname = Astro.url.pathname;
+
+// Preload avatar image if user has one (critical above-the-fold content)
+const _avatarUrl = user?.image;
+---
+
+<AppLayout title="Profile Settings" description="Manage your profile information">
+	{/* Preload avatar image to prevent late loading */}
+	{avatarUrl && (
+		<link
+			slot="head"
+			rel="preload"
+			href={avatarUrl}
+			as="image"
+			type="image/webp"
+			fetchpriority="high"
+		/>
+	)}
+
+	<SettingsLayout
+		client:load
+		user={user!}
+		pathname={pathname}
+		title="Profile"
+		description="Manage your profile information and how others see you"
+	>
+		<ProfileForm client:load user={user!} />
+	</SettingsLayout>
+</AppLayout>

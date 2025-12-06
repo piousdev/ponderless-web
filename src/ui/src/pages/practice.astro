@@ -1,0 +1,24 @@
+---
+import { PracticeContent } from "@/components/features/practice";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Get user from middleware (already validated in app-layout)
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Redirect to onboarding if not completed
+if (!user.profile?.onboardingCompletedAt) {
+	return Astro.redirect("/onboarding");
+}
+---
+
+<AppLayout title="Practice" description="Build mastery from thought to action">
+	<PracticeContent client:load user={user!} />
+</AppLayout>

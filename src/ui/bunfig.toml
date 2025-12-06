@@ -1,0 +1,4 @@
+[test]
+
+# Use happy-dom for React component tests
+preload = ["src/test/setup.ts"]

@@ -1,0 +1,21 @@
+---
+import { AnalyticsContent } from "@/components/features/admin";
+import AppLayout from "@/layouts/app-layout.astro";
+
+export const prerender = false;
+
+const { user } = Astro.locals;
+
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+const adminRoles = ["super_admin", "admin"];
+if (!adminRoles.includes(user.role)) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<AppLayout title="Analytics - Admin" description="View analytics reports">
+	<AnalyticsContent client:load user={user} />
+</AppLayout>

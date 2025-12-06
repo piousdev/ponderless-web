@@ -1,0 +1,1 @@
+ALTER TYPE "public"."session_entry_point" ADD VALUE 'analysis';

@@ -1,0 +1,29 @@
+---
+import { SecurityContent, SettingsLayout } from "@/components/features/settings";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Get user from middleware (already validated in app-layout)
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+const _pathname = Astro.url.pathname;
+---
+
+<AppLayout title="Security Settings" description="Manage your account security">
+	<SettingsLayout
+		client:load
+		user={user!}
+		pathname={pathname}
+		title="Security"
+		description="Manage your password, two-factor authentication, and active sessions"
+	>
+		<SecurityContent client:load />
+	</SettingsLayout>
+</AppLayout>

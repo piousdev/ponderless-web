@@ -1,0 +1,21 @@
+---
+import { SubscriptionsContent } from "@/components/features/admin";
+import AppLayout from "@/layouts/app-layout.astro";
+
+export const prerender = false;
+
+const { user } = Astro.locals;
+
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+const adminRoles = ["super_admin", "admin", "moderator"];
+if (!adminRoles.includes(user.role)) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<AppLayout title="Subscriptions - Admin" description="Manage user subscriptions">
+	<SubscriptionsContent client:load user={user} />
+</AppLayout>

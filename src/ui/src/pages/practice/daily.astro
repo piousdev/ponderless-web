@@ -1,0 +1,24 @@
+---
+import { DailyPracticeContent } from "@/components/features/practice";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - this page requires session data
+export const prerender = false;
+
+// Get user from middleware
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Redirect to onboarding if not completed
+if (!user.profile?.onboardingCompletedAt) {
+	return Astro.redirect("/onboarding");
+}
+---
+
+<AppLayout title="Daily Practice" description="Your 2-minute daily exercise">
+	<DailyPracticeContent client:load user={user!} />
+</AppLayout>

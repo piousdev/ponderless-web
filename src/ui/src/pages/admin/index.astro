@@ -1,0 +1,25 @@
+---
+import { AdminDashboardContent } from "@/components/features/admin/dashboard";
+import AppLayout from "@/layouts/app-layout.astro";
+
+// Disable prerendering - requires auth
+export const prerender = false;
+
+// Get user from middleware
+const { user } = Astro.locals;
+
+// Redirect if not authenticated
+if (!user) {
+	return Astro.redirect("/login");
+}
+
+// Admin-only page (check for admin roles)
+const adminRoles = ["super_admin", "admin", "moderator"];
+if (!adminRoles.includes(user.role)) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<AppLayout title="Admin Dashboard" description="Admin overview and system health">
+	<AdminDashboardContent client:load user={user} />
+</AppLayout>

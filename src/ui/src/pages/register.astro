@@ -1,0 +1,35 @@
+---
+import { RegisterForm } from "@/components/features/auth";
+import { LeftSide } from "@/components/features/auth/shared/left-side";
+import { RightSide } from "@/components/features/auth/shared/right-side";
+import BaseLayout from "@/layouts/base-layout.astro";
+
+// Disable prerendering - this page checks session
+export const prerender = false;
+
+// Redirect if already authenticated
+if (Astro.locals.user) {
+	return Astro.redirect("/dashboard");
+}
+---
+
+<BaseLayout title="Create Account" description="Create your Ponderless account">
+	<div class="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+		<LeftSide 
+			client:load
+            title="Ponderless" 
+            description={[
+				"Don't just think. Think well.",
+				"Build the skill most people never practice.",
+				"Start with a 2-minute exercise."
+			]}
+            logo="P" 
+        />
+		<RightSide 
+            title="Create an account" 
+            description="Enter your email below to create your account" 
+        >
+            <RegisterForm client:load redirectTo="/onboarding" />
+        </RightSide>
+	</div>
+</BaseLayout>

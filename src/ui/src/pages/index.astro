@@ -1,0 +1,17 @@
+---
+// Disable prerendering - this page checks session
+export const prerender = false;
+
+const { user } = Astro.locals;
+
+// Redirect based on auth and onboarding status
+if (user) {
+	// Redirect to onboarding if not completed, otherwise to dashboard
+	if (!user.profile?.onboardingCompletedAt) {
+		return Astro.redirect("/onboarding");
+	}
+	return Astro.redirect("/dashboard");
+} else {
+	return Astro.redirect("/login");
+}
+---
